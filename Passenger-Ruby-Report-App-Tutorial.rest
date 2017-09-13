@@ -11,9 +11,16 @@ Passenger Overview
 Tutorial
 --------
 
+We will be starting with an example status app that displays the output of the ps command:
+
+**screenshot**
+
+We will be modifying this app to instead display the formatted output of the quota command:
+
+**screenshot**
+
 Login to Open OnDemand, click "Develop" and "My Sandbox Apps (Development)".
-Click "New Product" and "Clone Existing App". We will be starting with an
-example status app that displays the output of the ps command.
+Click "New Product" and "Clone Existing App". We will create an app that displays the formatted output of the quota command.
 
 **screenshot**
 
@@ -88,3 +95,9 @@ This does 3 things:
 #. Renders the ``views/index.erb`` which makes uses of the instance variables to render the webpage
 
 **TODO**
+
+#. Finish explaining how the ps app works
+#. Show what lines to change and how to restart the app to see the changes (so the functionality is working).
+#. (bonus) Add sparklines js file to the project and then update the table to show this.
+#. Update the manifest.yml for branding purposes, and explain how to see all of the Font Awesome icons
+#. Show publishing an app, including specifying its category (which should appear in the app details, along with specifying whether this is in the navbar whitelist) and configuring the whitelist for a new navbar menu.
