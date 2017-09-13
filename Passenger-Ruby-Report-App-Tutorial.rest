@@ -50,14 +50,14 @@ Go back to the Dashboard browser window/tab where the quota details page is
 displayed. Click the Files button to open this app in the File Explorer. Notice
 the structure of the app:
 
-#. config.ru is the entry point for the app (as is for all Ruby Passenger apps)
-#. the Gemfile and Gemfile.lock specify the Ruby gem dependencies, and those
+#. ``config.ru`` is the entry point for the app (as is for all Ruby Passenger apps)
+#. the ``Gemfile`` and ``Gemfile.lock`` specify the Ruby gem dependencies, and those
    dependencies are installed in vendor/bundle
-#. public/ contains static css and js files. everything under public/ is
+#. ``public/`` contains static css and js files. everything under ``public/`` is
    automatically served up by NGINX
-#. views/ contains index.html which is the template for the body of the index
-   page, and the layout.html which contains the tag {{{body}}} that is replaced
-   with the rendered contents of index.html
+#. ``views/`` contains index.html which is the template for the body of the index
+   page, and the ``layout.html`` which contains the erb tag ``<%== yield %>`` that is replaced
+   with the rendered contents of ``index.html``
 
 
 Ruby example
