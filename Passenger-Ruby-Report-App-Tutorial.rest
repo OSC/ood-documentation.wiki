@@ -72,3 +72,6 @@ Numbered List Example
 
 #. Re-build the Apache config:
 
+
+  .. image:: https://raw.githubusercontent.com/OSC/ood-documentation/develop/source/images/active-jobs-diagram.png
+     :scale: 50%
