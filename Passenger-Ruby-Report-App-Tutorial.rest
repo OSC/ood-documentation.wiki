@@ -1,16 +1,63 @@
-Passenger Ruby Status App Tutorial 
+Passenger Ruby Status App Tutorial
 ==================================
 
 **Note: this is a DRAFT of a tutorial that will be moved to **
 
-
-This is a description. TODO.
-
 Passenger Overview
 ------------------
 
+**TODO**
+
 Tutorial
 --------
+
+Login to Open OnDemand, click "Develop" and "My Sandbox Apps (Development)".
+Click "New Product" and "Clone Existing App". We will be starting with an
+example status app that displays the output of the ps command.
+
+**screenshot**
+
+#. Directory name: quota
+#. Git remote: https://github.com/OSC/ood-example-ps
+#. Check "Create new Git Project from this?"
+#. Click Submit
+
+**screenshot**
+
+Launch the app by clicking the large blue Launch button and in a new browser
+window/tab you will see the output of a ps command filtered using grep.
+
+**screeenshot**
+
+The features of this app include:
+
+#. The app uses the custom branded Bootstrap 3 that My Jobs ande ActiveJobs apps use.
+#. The navbar contains a link back to the dashboard.
+#. On a request, the app runs a shell command, parses the output, and displays the result in a table.
+
+This serves as a good starting point for any status app to build for OnDemand,
+because
+
+#. the app has the branding matching other OnDemand apps
+#. all status apps will do something similar on a request to the app:
+  #. get raw data from a shell command or http request
+  #. parse the raw data into an intermediate object representation
+  #. use that intermediate object representation to display the data formatted
+     as a table or graph
+
+Go back to the Dashboard browser window/tab where the quota details page is
+displayed. Click the Files button to open this app in the File Explorer. Notice
+the structure of the app:
+
+#. config.ru is the entry point for the app (as is for all Ruby Passenger apps)
+#. the Gemfile and Gemfile.lock specify the Ruby gem dependencies, and those
+   dependencies are installed in vendor/bundle
+#. public/ contains static css and js files. everything under public/ is
+   automatically served up by NGINX
+#. views/ contains index.html which is the template for the body of the index
+   page, and the layout.html which contains the tag {{{body}}} that is replaced
+   with the rendered contents of index.html
+
 
 Ruby example
 
