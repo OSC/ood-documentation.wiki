@@ -48,7 +48,7 @@ because
 
 Go back to the Dashboard browser window/tab where the quota details page is
 displayed. Click the Files button to open this app in the File Explorer. Notice
-the structure of the app:
+the structure of the app. It is a Ruby Passenger app that uses the `Sinatra web framework <http://www.sinatrarb.com/>`_:
 
 #. ``config.ru`` is the entry point for the app (as is for all Ruby Passenger apps)
 #. the ``Gemfile`` and ``Gemfile.lock`` specify the Ruby gem dependencies, and those
@@ -59,66 +59,32 @@ the structure of the app:
    page, and the ``layout.html`` which contains the erb tag ``<%== yield %>`` that is replaced
    with the rendered contents of ``index.html``
 
-
-Ruby example
+Here is part of the ``config.ru`` file that defines a single route for '/':
 
 .. code-block:: ruby
 
-  def foo
-    "bar"
+  get '/' do
+    # Define your variables that will be sent to the view.
+    @title = "Currently Running OnDemand Passenger Apps"
+    @command = "ps aux | grep App | grep -v grep"
+
+    # Run the command and capture the stdout, stderr, and exit code as separate variables.
+    stdout_str, stderr_str, status = Open3.capture3(@command)
+
+    # Parse the stdout of the command and set the resulting object array to a variable.
+    @app_processes = parse_ps(stdout_str)
+
+    # If there was an error performing the command, set it to an error variable.
+    @error = stderr_str unless status.success?
+
+    # Variables will be available in views/index.erb
+    erb :index
   end
 
+This does 3 things:
 
-- a regular expression that best describes all the hosts that you would want a
-  user to connect to through the proxy (e.g., ``[\w.-]+\.osc\.edu``)
-- confirm that if you run the command ``hostname`` from a compute node it will
-  return a string that matches the above regular expression
+#. Sets several instance variables for things like the title and the command to run
+#. Executes a shell command, calls a helper method to parse the output, and sets the resulting array of structs to an instance variable
+#. Renders the ``views/index.erb`` which makes uses of the instance variables to render the webpage
 
-  Ruby example:
-
-  .. code-block:: ruby
-
-     def foo
-       "bar"
-     end
-
-  Yaml example:
-
-  .. code-block:: yaml
-
-     # /etc/ood/config/clusters.d/cluster1.yml
-     ---
-     v2:
-       # ...
-       # ... other configuration options ...
-       # ...
-       batch_connect:
-         basic:
-           # ...
-           # set_host: "host=$(hostname)"
-           set_host: "host=$(hostname -A | awk '{print $1}')"
-         vnc:
-           # ...
-           # set_host: "host=$(hostname)"
-           set_host: "host=$(hostname -A | awk '{print $1}')"
-
-
-Numbered List Example
--------------------------
-
-#. We will update the Apache configuration file by adding ``Location``
-   directives that will be used for the reverse proxy. This requires modifying
-   the configuration file for the :ref:`ood-portal-generator`.
-
-   .. code-block:: sh
-
-      cd ~/ood/src/ood-portal-generator
-
-#. Something...
-   Another thing.
-
-
-#. Re-build the Apache config:
-
-
-  .. image:: https://raw.githubusercontent.com/OSC/ood-documentation/develop/source/images/active-jobs-diagram.png
+**TODO**
