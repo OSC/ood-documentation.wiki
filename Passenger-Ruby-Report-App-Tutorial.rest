@@ -74,4 +74,4 @@ Numbered List Example
 
 
   .. image:: https://raw.githubusercontent.com/OSC/ood-documentation/develop/source/images/active-jobs-diagram.png
-     :scale: 50%
+     :width: 200px
