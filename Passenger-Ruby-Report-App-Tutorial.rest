@@ -1,4 +1,4 @@
-Passenger Ruby Report App Tutorial 
+Passenger Ruby Report/Status App Tutorial 
 ==================================
 
 **Note: this is a DRAFT of a tutorial that will be moved to **
