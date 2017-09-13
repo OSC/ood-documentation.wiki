@@ -40,10 +40,11 @@ because
 
 #. the app has the branding matching other OnDemand apps
 #. all status apps will do something similar on a request to the app:
-  #. get raw data from a shell command or http request
-  #. parse the raw data into an intermediate object representation
-  #. use that intermediate object representation to display the data formatted
-     as a table or graph
+
+   #. get raw data from a shell command or http request
+   #. parse the raw data into an intermediate object representation
+   #. use that intermediate object representation to display the data formatted
+      as a table or graph
 
 Go back to the Dashboard browser window/tab where the quota details page is
 displayed. Click the Files button to open this app in the File Explorer. Notice
