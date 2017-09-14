@@ -148,7 +148,7 @@ Tutorial: Creating a quota app from the ps app
 
 #. Update the route "/" to execute the quota command:
 
-   .. code-block: diff
+   .. code-block:: diff
 
       get '/' do
         # Define your variables that will be sent to the view.
@@ -169,7 +169,7 @@ Tutorial: Creating a quota app from the ps app
 
 #. Replace the parse_ps method and AppProcess struct with parse_quota method and Volume struct:
 
-   .. code-block: ruby
+   .. code-block:: ruby
 
     # A Struct is used to map each stdout column to an attribute.
     # There are 9 columns for each line of output from the quota command.
@@ -191,7 +191,7 @@ Tutorial: Creating a quota app from the ps app
 
 #. Update ``views/index.erb`` to iterate over the Volume array and create table rows:
 
-   .. code-block: ruby
+   .. code-block:: erb
 
     <table class="table table-bordered">
       <tr>
