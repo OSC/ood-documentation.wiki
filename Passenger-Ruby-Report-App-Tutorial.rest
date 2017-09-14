@@ -8,8 +8,8 @@ Passenger Overview
 
 **TODO**
 
-Tutorial
---------
+Tutorial: Overview of ps example app
+------------------------------------
 
 We will be starting with an example status app that displays the output of the ps command:
 
@@ -66,7 +66,7 @@ the structure of the app. It is a Ruby Passenger app that uses the `Sinatra web 
    page, and the ``layout.html`` which contains the erb tag ``<%== yield %>`` that is replaced
    with the rendered contents of ``index.html``
 
-Here is part of the ``config.ru`` file that defines a single route for '/':
+Select config.ru and click "Edit" to open in the File Editor app to view. Here is part of the ``config.ru`` file that defines a single route for '/':
 
 .. code-block:: ruby
 
@@ -93,6 +93,139 @@ This does 3 things:
 #. Sets several instance variables for things like the title and the command to run
 #. Executes a shell command, calls a helper method to parse the output, and sets the resulting array of structs to an instance variable
 #. Renders the ``views/index.erb`` which makes uses of the instance variables to render the webpage
+
+The parsing of the command's output is handled by a method that accepts a string
+and returns an array of structs. The struct has an attribute for each column of
+the command's output.
+
+
+.. code-block:: ruby
+
+  AppProcess = Struct.new(:user, :pid, :pct_cpu, :pct_mem, :vsz, :rss, :tty, :stat, :start, :time, :command)
+
+  helpers do
+    def parse_ps(ps_string)
+      ps_string.split("\n").map { |line| AppProcess.new(*(line.split(" ", 11)))  }
+    end
+  end
+
+The rendering of ``views/index.erb``` is done using an alternative ERB
+implementation that by default escapes any HTML characters in the output of the
+ERB tags. `See erubi for details<https://github.com/jeremyevans/erubi>`_.The
+``views/index.erb`` displays the command used:
+
+.. code-block:: html
+
+  <pre>
+  $ <%= @command %>
+  </pre>
+
+And then creates an HTML table to display the results, iterating over the array
+of structs the parsing method created and creating one row for each struct:
+
+
+.. code-block:: ruby
+
+  <% @app_processes.each do |app| %>
+  <tr>
+    <td><%= app.user %></td>
+    <td><%= app.pid %></td>
+    <td><%= app.pct_cpu %></td>
+    <td><%= app.pct_mem %></td>
+    <td><%= app.vsz %></td>
+    <td><%= app.rss %></td>
+    <td><%= app.tty %></td>
+    <td><%= app.stat %></td>
+    <td><%= app.start %></td>
+    <td><%= app.time %></td>
+    <td><%= app.command %></td>
+  </tr>
+  <% end %>
+
+
+Tutorial: Creating a quota app from the ps app
+----------------------------------------------
+
+#. Update the route "/" to execute the quota command:
+
+   .. code-block: diff
+
+      get '/' do
+        # Define your variables that will be sent to the view.
+      -  @title = "Currently Running OnDemand Passenger Apps"
+      -  @command = "ps aux | grep App | grep -v grep"
+      +  @title = "Quota"
+      +  @command = "quota -spw"
+
+        # Run the command and capture the stdout, stderr, and exit code as separate variables.
+        stdout_str, stderr_str, status = Open3.capture3(@command)
+
+        # Parse the stdout of the command and set the resulting object array to a variable.
+      -  @app_processes = parse_ps(stdout_str)
+      +  @volumes = parse_quota(stdout_str)
+
+
+   We use ``quota -spw`` because it will be easier to parse.
+
+#. Replace the parse_ps method and AppProcess struct with parse_quota method and Volume struct:
+
+   .. code-block: ruby
+
+    # A Struct is used to map each stdout column to an attribute.
+    # There are 9 columns for each line of output from the quota command.
+    Volume = Struct.new(:name, :blocks, :blocks_quota, :blocks_limit, :blocks_grace, :files, :files_quota, :files_limit, :files_grace)
+
+    helpers do
+      # This command will parse a string output from the `quota -spw` command and map it to
+      #  an array of Volume objects.
+      #
+      # Example output of the quota command: quota -spw
+      # Disk quotas for user efranz (uid 10851):
+      #      Filesystem  blocks   quota   limit   grace   files   quota   limit grace
+      # 10.11.200.31:/PZS0562/  99594M    500G    500G       0    929k   1000k   1000k       0
+      def parse_quota(quota_string)
+        lines = quota_string.split("\n")
+        lines.drop(2).map { |line| Volume.new(*(line.split)) }
+      end
+    end
+
+#. Update ``views/index.erb`` to iterate over the Volume array and create table rows:
+
+   .. code-block: ruby
+
+    <table class="table table-bordered">
+      <tr>
+        <th>Volume</th>
+        <th>Blocks</th>
+        <th>Blocks Quota</th>
+        <th>Blocks Limit</th>
+        <th>Blocks Grace</th>
+        <th>Files</th>
+        <th>Files Quota</th>
+        <th>Files Limit</th>
+        <th>Files Grace</th>
+      </tr>
+      <% @volumes.each do |volume| %>
+      <tr>
+        <td><%= volume.name %></td>
+        <td><%= volume.blocks %></td>
+        <td><%= volume.blocks_quota %></td>
+        <td><%= volume.blocks_limit %></td>
+        <td><%= volume.blocks_grace %></td>
+        <td><%= volume.files %></td>
+        <td><%= volume.files_quota %></td>
+        <td><%= volume.files_limit %></td>
+        <td><%= volume.files_grace %></td>
+      </tr>
+      <% end %>
+    </table>
+
+Go back to the dashboard in the details view of the quota app. Click "Restart App" to force Passenger to restart the app the next time you access it. Then click the blue launch button to open the app again in a new window.
+
+**FIXME: should we be showing an error and how to fix it? and then restart again?**
+
+Tutorial: Publishing the quota app
+----------------------------------
 
 **TODO**
 
