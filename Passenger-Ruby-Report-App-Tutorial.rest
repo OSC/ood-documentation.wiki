@@ -66,7 +66,7 @@ the structure of the app. It is a Ruby Passenger app that uses the `Sinatra web 
    page, and the ``layout.html`` which contains the erb tag ``<%== yield %>`` that is replaced
    with the rendered contents of ``index.html``
 
-Select config.ru and click "Edit" to open in the File Editor app to view. Here is part of the ``config.ru`` file that defines a single route for '/':
+Select ``config.ru`` and click "Edit" to open in the File Editor app to view. Here is part of the ``config.ru`` file that defines a single route for '/':
 
 .. code-block:: ruby
 
